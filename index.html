@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EventSphere — College Event Portal</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            syne: ['Syne', 'sans-serif'],
+            dm: ['DM Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: { 900: '#050816', 800: '#0a0f2e', 700: '#0f1a4a', 600: '#1a2b6d' },
+            indigo: { 500: '#5b5ef4', 600: '#4a4de8' },
+            amber: { 400: '#fbbf24', 500: '#f59e0b' },
+            violet: { 400: '#a78bfa', 500: '#8b5cf6' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="font-dm bg-navy-900 text-white">
+
+  <!-- Scroll Progress Bar -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- ═══════════════════════════ NAVBAR ═══════════════════════════ -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 right-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <div class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center">
+            <i class="fa-solid fa-bolt text-sm"></i>
+          </div>
+          <span class="font-syne font-800 text-lg tracking-tight">Event<span class="text-amber-400">Sphere</span></span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden md:flex items-center gap-1">
+          <a href="#home" class="nav-link px-4 py-2 rounded-lg text-sm font-medium">Home</a>
+          <a href="#events" class="nav-link px-4 py-2 rounded-lg text-sm font-medium">Events</a>
+          <a href="#admin" class="nav-link px-4 py-2 rounded-lg text-sm font-medium">Admin</a>
+          <a href="#contact" class="nav-link px-4 py-2 rounded-lg text-sm font-medium">Contact</a>
+        </div>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <!-- Theme Toggle -->
+          <button id="themeToggle" class="theme-toggle w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon text-sm" id="themeIcon"></i>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="menuToggle" class="md:hidden theme-toggle w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Menu">
+            <i class="fa-solid fa-bars text-sm" id="menuIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="mobile-menu hidden md:hidden pb-4">
+        <div class="flex flex-col gap-1 pt-2 border-t border-white/10">
+          <a href="#home" class="nav-link px-4 py-2.5 rounded-lg text-sm font-medium" onclick="closeMobileMenu()">Home</a>
+          <a href="#events" class="nav-link px-4 py-2.5 rounded-lg text-sm font-medium" onclick="closeMobileMenu()">Events</a>
+          <a href="#admin" class="nav-link px-4 py-2.5 rounded-lg text-sm font-medium" onclick="closeMobileMenu()">Admin</a>
+          <a href="#contact" class="nav-link px-4 py-2.5 rounded-lg text-sm font-medium" onclick="closeMobileMenu()">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section id="home" class="hero-section relative min-h-screen flex items-center overflow-hidden pt-16">
+
+    <!-- Animated Mesh Background -->
+    <div class="mesh-bg absolute inset-0 z-0"></div>
+
+    <!-- Floating Orbs -->
+    <div class="orb orb-1 absolute z-0"></div>
+    <div class="orb orb-2 absolute z-0"></div>
+    <div class="orb orb-3 absolute z-0"></div>
+
+    <!-- Floating Icons -->
+    <div class="float-icons absolute inset-0 z-0 pointer-events-none">
+      <span class="float-icon" style="top:15%;left:8%;animation-delay:0s"><i class="fa-solid fa-laptop-code text-indigo-500/30 text-3xl"></i></span>
+      <span class="float-icon" style="top:70%;left:5%;animation-delay:1.2s"><i class="fa-solid fa-music text-amber-400/25 text-2xl"></i></span>
+      <span class="float-icon" style="top:20%;right:10%;animation-delay:0.5s"><i class="fa-solid fa-trophy text-violet-400/30 text-3xl"></i></span>
+      <span class="float-icon" style="top:60%;right:8%;animation-delay:2s"><i class="fa-solid fa-flask text-indigo-500/25 text-2xl"></i></span>
+      <span class="float-icon" style="top:85%;right:20%;animation-delay:1s"><i class="fa-solid fa-futbol text-amber-400/20 text-3xl"></i></span>
+      <span class="float-icon" style="top:40%;left:3%;animation-delay:1.8s"><i class="fa-solid fa-palette text-violet-400/25 text-2xl"></i></span>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-20">
+      <div class="max-w-3xl">
+
+        <!-- Badge -->
+        <div class="hero-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-6 fade-in-up" style="animation-delay:0.1s">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span>
+          New events for 2026 are live!
+        </div>
+
+        <!-- Heading -->
+        <h1 class="font-syne font-800 text-5xl sm:text-6xl lg:text-7xl leading-[1.05] tracking-tight mb-6 fade-in-up" style="animation-delay:0.2s">
+          Discover &amp;<br />
+          <span class="hero-gradient-text">Register for</span><br />
+          Campus Events
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-lg sm:text-xl text-white/60 leading-relaxed mb-10 max-w-xl fade-in-up" style="animation-delay:0.35s">
+          Your one-stop portal for all college events — hackathons, cultural fests, sports tournaments, and more. Never miss what matters.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-wrap gap-4 mb-16 fade-in-up" style="animation-delay:0.5s">
+          <a href="#events" class="btn-primary inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm">
+            <i class="fa-solid fa-calendar-check text-xs"></i> Browse Events
+          </a>
+          <a href="#admin" class="btn-outline inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm">
+            <i class="fa-solid fa-plus text-xs"></i> Add Event
+          </a>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-3 gap-4 sm:gap-8 fade-in-up" style="animation-delay:0.65s">
+          <div class="stat-card p-4 rounded-2xl text-center">
+            <div class="font-syne font-700 text-3xl text-amber-400 counter" data-target="0" id="statEvents">0</div>
+            <div class="text-white/50 text-xs mt-1 font-medium uppercase tracking-widest">Events</div>
+          </div>
+          <div class="stat-card p-4 rounded-2xl text-center">
+            <div class="font-syne font-700 text-3xl text-violet-400 counter" data-target="0" id="statSeats">0</div>
+            <div class="text-white/50 text-xs mt-1 font-medium uppercase tracking-widest">Seats</div>
+          </div>
+          <div class="stat-card p-4 rounded-2xl text-center">
+            <div class="font-syne font-700 text-3xl text-indigo-400 counter" data-target="0" id="statDepts">0</div>
+            <div class="text-white/50 text-xs mt-1 font-medium uppercase tracking-widest">Depts</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Down Indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 opacity-50">
+      <span class="text-xs text-white/40 uppercase tracking-widest">Scroll</span>
+      <div class="scroll-indicator w-0.5 h-8 rounded-full overflow-hidden bg-white/10">
+        <div class="scroll-line w-full h-1/2 bg-amber-400/70 rounded-full"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ EVENTS ═══════════════════════════ -->
+  <section id="events" class="relative py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="section-header mb-12">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="section-line"></div>
+          <span class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Upcoming</span>
+        </div>
+        <h2 class="font-syne font-700 text-4xl sm:text-5xl tracking-tight">Campus <span class="hero-gradient-text">Events</span></h2>
+        <p class="text-white/50 mt-3 max-w-md">Browse, filter, and register for the events that excite you most.</p>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="filter-bar p-4 rounded-2xl flex flex-col sm:flex-row gap-3 mb-10">
+        <div class="relative flex-1">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search events..."
+            class="search-input w-full pl-10 pr-4 py-3 rounded-xl text-sm outline-none"
+            aria-label="Search events"
+          />
+        </div>
+        <div class="relative sm:w-56">
+          <i class="fa-solid fa-filter absolute left-4 top-1/2 -translate-y-1/2 text-white/30 text-sm pointer-events-none"></i>
+          <select id="deptFilter" class="filter-select w-full pl-10 pr-4 py-3 rounded-xl text-sm outline-none appearance-none cursor-pointer" aria-label="Filter by department">
+            <option value="All">All Departments</option>
+            <option value="Computer">Computer</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 sm:w-auto">
+          <span id="eventCount" class="event-count px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap">0 events</span>
+        </div>
+      </div>
+
+      <!-- Events Grid -->
+      <div id="eventsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <!-- Cards rendered by JS -->
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden text-center py-24">
+        <div class="empty-icon w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-5">
+          <i class="fa-solid fa-calendar-xmark text-3xl text-white/20"></i>
+        </div>
+        <h3 class="font-syne font-600 text-xl text-white/50 mb-2">No events found</h3>
+        <p class="text-white/30 text-sm">Try different search terms or filters</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ ADMIN DASHBOARD ═══════════════════════════ -->
+  <section id="admin" class="relative py-24">
+    <div class="admin-bg absolute inset-0 z-0 pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Header -->
+      <div class="section-header mb-12">
+        <div class="flex items-center gap-3 mb-3">
+          <div class="section-line"></div>
+          <span class="text-amber-400 text-xs font-semibold uppercase tracking-widest">Dashboard</span>
+        </div>
+        <h2 class="font-syne font-700 text-4xl sm:text-5xl tracking-tight">Admin <span class="hero-gradient-text">Panel</span></h2>
+        <p class="text-white/50 mt-3 max-w-md">Add new events to the portal instantly.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+
+        <!-- Stats Panel -->
+        <div class="lg:col-span-2 flex flex-col gap-4">
+          <div class="admin-stat-card p-6 rounded-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-white/50 text-sm font-medium">Total Events</span>
+              <div class="w-8 h-8 rounded-lg admin-icon-bg flex items-center justify-center">
+                <i class="fa-solid fa-calendar text-amber-400 text-xs"></i>
+              </div>
+            </div>
+            <div class="font-syne font-700 text-4xl text-white" id="adminStatTotal">0</div>
+          </div>
+          <div class="admin-stat-card p-6 rounded-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-white/50 text-sm font-medium">Registrations</span>
+              <div class="w-8 h-8 rounded-lg admin-icon-bg flex items-center justify-center">
+                <i class="fa-solid fa-users text-violet-400 text-xs"></i>
+              </div>
+            </div>
+            <div class="font-syne font-700 text-4xl text-white" id="adminStatRegs">0</div>
+          </div>
+          <div class="admin-stat-card p-6 rounded-2xl">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-white/50 text-sm font-medium">Open Seats</span>
+              <div class="w-8 h-8 rounded-lg admin-icon-bg flex items-center justify-center">
+                <i class="fa-solid fa-chair text-indigo-400 text-xs"></i>
+              </div>
+            </div>
+            <div class="font-syne font-700 text-4xl text-white" id="adminStatSeats">0</div>
+          </div>
+
+          <!-- Registered Events Summary -->
+          <div class="admin-stat-card p-6 rounded-2xl flex-1">
+            <h4 class="text-white/70 text-sm font-semibold mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-ticket text-amber-400 text-xs"></i> My Registrations
+            </h4>
+            <div id="myRegistrationsList" class="flex flex-col gap-2 max-h-48 overflow-y-auto custom-scroll">
+              <p class="text-white/30 text-xs">No registrations yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Event Form -->
+        <div class="lg:col-span-3">
+          <div class="admin-form-card p-8 rounded-3xl">
+            <h3 class="font-syne font-700 text-xl mb-6 flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center bg-amber-400/20">
+                <i class="fa-solid fa-plus text-amber-400 text-xs"></i>
+              </div>
+              Add New Event
+            </h3>
+
+            <form id="adminForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+              <div class="form-group sm:col-span-2">
+                <label class="form-label" for="f-title">Event Title *</label>
+                <input type="text" id="f-title" class="form-input" placeholder="e.g. Tech Symposium 2026" required />
+              </div>
+              <div class="form-group sm:col-span-2">
+                <label class="form-label" for="f-desc">Description *</label>
+                <textarea id="f-desc" class="form-input resize-none h-20" placeholder="Short description of the event..." required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-dept">Department *</label>
+                <select id="f-dept" class="form-input" required>
+                  <option value="">Select Department</option>
+                  <option value="Computer">Computer</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Civil">Civil</option>
+                  <option value="Electrical">Electrical</option>
+                  <option value="Cultural">Cultural</option>
+                  <option value="Sports">Sports</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-venue">Venue *</label>
+                <input type="text" id="f-venue" class="form-input" placeholder="e.g. Main Auditorium" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-date">Date *</label>
+                <input type="date" id="f-date" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-time">Time *</label>
+                <input type="time" id="f-time" class="form-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-seats">Seats Available *</label>
+                <input type="number" id="f-seats" class="form-input" placeholder="e.g. 100" min="1" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-image">Banner Image URL</label>
+                <input type="url" id="f-image" class="form-input" placeholder="https://images.unsplash.com/..." />
+              </div>
+
+              <div class="sm:col-span-2 pt-2">
+                <button type="submit" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-calendar-plus text-xs"></i> Publish Event
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
+  <section id="contact" class="relative py-24 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="contact-card p-12 rounded-3xl text-center relative overflow-hidden">
+        <div class="contact-glow absolute inset-0 pointer-events-none"></div>
+        <div class="relative z-10">
+          <h2 class="font-syne font-700 text-4xl sm:text-5xl mb-4">Got <span class="hero-gradient-text">Questions?</span></h2>
+          <p class="text-white/50 max-w-md mx-auto mb-8">Reach out to the student affairs office or event committee for any event-related queries.</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="mailto:events@college.edu" class="btn-primary inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold">
+              <i class="fa-solid fa-envelope text-xs"></i> events@college.edu
+            </a>
+            <a href="tel:+1234567890" class="btn-outline inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold">
+              <i class="fa-solid fa-phone text-xs"></i> +1 (234) 567-890
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ FOOTER ═══════════════════════════ -->
+  <footer class="footer-section relative pt-16 pb-8 overflow-hidden">
+    <div class="footer-gradient absolute inset-0 z-0 pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-2.5 mb-4">
+            <div class="logo-icon w-9 h-9 rounded-xl flex items-center justify-center">
+              <i class="fa-solid fa-bolt text-sm"></i>
+            </div>
+            <span class="font-syne font-700 text-lg">Event<span class="text-amber-400">Sphere</span></span>
+          </div>
+          <p class="text-white/40 text-sm leading-relaxed max-w-xs">Your college's premier event portal — discover, register, and celebrate campus life.</p>
+          <div class="flex gap-3 mt-5">
+            <a href="#" class="social-icon w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Twitter"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+            <a href="#" class="social-icon w-9 h-9 rounded-xl flex items-center justify-center" aria-label="Instagram"><i class="fa-brands fa-instagram text-sm"></i></a>
+            <a href="#" class="social-icon w-9 h-9 rounded-xl flex items-center justify-center" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+            <a href="#" class="social-icon w-9 h-9 rounded-xl flex items-center justify-center" aria-label="YouTube"><i class="fa-brands fa-youtube text-sm"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-syne font-600 text-sm mb-4 text-white/70 uppercase tracking-widest">Navigation</h4>
+          <ul class="space-y-2.5">
+            <li><a href="#home" class="footer-link text-sm">Home</a></li>
+            <li><a href="#events" class="footer-link text-sm">All Events</a></li>
+            <li><a href="#admin" class="footer-link text-sm">Admin Panel</a></li>
+            <li><a href="#contact" class="footer-link text-sm">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div>
+          <h4 class="font-syne font-600 text-sm mb-4 text-white/70 uppercase tracking-widest">Contact</h4>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2 text-sm text-white/40">
+              <i class="fa-solid fa-location-dot text-amber-400 mt-0.5 text-xs"></i>
+              123 Campus Drive, University City
+            </li>
+            <li class="flex items-center gap-2 text-sm text-white/40">
+              <i class="fa-solid fa-envelope text-amber-400 text-xs"></i>
+              events@college.edu
+            </li>
+            <li class="flex items-center gap-2 text-sm text-white/40">
+              <i class="fa-solid fa-phone text-amber-400 text-xs"></i>
+              +1 (234) 567-890
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-divider border-t pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-white/25 text-xs">© 2026 EventSphere. Built for campus communities.</p>
+        <p class="text-white/25 text-xs">All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════ REGISTRATION MODAL ═══════════════════════════ -->
+  <div id="regModal" class="modal-overlay fixed inset-0 z-[100] hidden flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop absolute inset-0" onclick="closeModal()"></div>
+    <div class="modal-card relative w-full max-w-md rounded-3xl p-8 modal-enter">
+
+      <!-- Close Button -->
+      <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-xl theme-toggle flex items-center justify-center" aria-label="Close">
+        <i class="fa-solid fa-xmark text-sm"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="mb-6">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center bg-amber-400/20 mb-4">
+          <i class="fa-solid fa-ticket text-amber-400"></i>
+        </div>
+        <h2 id="modalTitle" class="font-syne font-700 text-xl mb-1">Register for Event</h2>
+        <p id="modalEventName" class="text-white/40 text-sm"></p>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="regForm" novalidate class="flex flex-col gap-4">
+        <input type="hidden" id="regEventId" />
+        <div class="form-group">
+          <label class="form-label" for="regName">Full Name *</label>
+          <input type="text" id="regName" class="form-input" placeholder="Your full name" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regEmail">Email Address *</label>
+          <input type="email" id="regEmail" class="form-input" placeholder="you@college.edu" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regStudentId">Student ID *</label>
+          <input type="text" id="regStudentId" class="form-input" placeholder="e.g. STU2026001" required aria-required="true" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="regDept">Department *</label>
+          <select id="regDept" class="form-input" required aria-required="true">
+            <option value="">Select your department</option>
+            <option value="Computer">Computer</option>
+            <option value="Mechanical">Mechanical</option>
+            <option value="Civil">Civil</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Sports">Sports</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 mt-1">
+          <i class="fa-solid fa-check text-xs"></i> Confirm Registration
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ TOAST CONTAINER ═══════════════════════════ -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-[200] flex flex-col gap-3 pointer-events-none" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════ BACK TO TOP ═══════════════════════════ -->
+  <button id="backToTop" class="back-to-top fixed bottom-6 right-6 z-50 w-11 h-11 rounded-xl items-center justify-center hidden" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up text-sm"></i>
+  </button>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
